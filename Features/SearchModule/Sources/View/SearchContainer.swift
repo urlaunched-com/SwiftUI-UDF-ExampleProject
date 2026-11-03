@@ -13,7 +13,7 @@ import Models
 import SwiftUI_Kit
 
 struct SearchContainer<F: SearchFeature>: Container {
-    typealias ContainerComponent = SearchComponent<F.SearchRouting>
+    typealias ContainerComponent = SearchComponent<SearchEntryPointsRouting<F>>
 
     func scope(for state: F) -> Scope {
         state.searchFeatureState.searchForm
@@ -30,7 +30,7 @@ struct SearchContainer<F: SearchFeature>: Container {
             searchItemById: store.state.allSearchItems.by(id:),
             genreById: { _ in .testItem() },
             loadMoreAction: loadNewPageIfNeeded,
-            router: .init(routing: F.SearchRouting())
+            router: .init(routing: SearchEntryPointsRouting<F>())
         )
     }
 

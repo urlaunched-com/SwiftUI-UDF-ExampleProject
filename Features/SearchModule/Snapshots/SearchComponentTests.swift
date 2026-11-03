@@ -33,7 +33,7 @@ final class SearchComponentTests: BaseSnapshotTestCase {
                 searchItemById: { _ in .fakeItem() },
                 genreById: { _ in .testItem() },
                 loadMoreAction: {},
-                router: .init(routing: MockedRouting<SearchRoute>())
+                router: .init(routing: MockedRouting<SearchRouteDependency>())
             ))
         )
     }
@@ -46,7 +46,7 @@ final class SearchComponentTests: BaseSnapshotTestCase {
                 searchItemById: { _ in .fakeItem() },
                 genreById: { _ in .testItem() },
                 loadMoreAction: {},
-                router: .init(routing: MockedRouting<SearchRoute>())
+                router: .init(routing: MockedRouting<SearchRouteDependency>())
             ))
         )
     }
@@ -61,7 +61,7 @@ final class SearchComponentTests: BaseSnapshotTestCase {
                 },
                 genreById: { _ in .testItem() },
                 loadMoreAction: {},
-                router: .init(routing: MockedRouting<SearchRoute>())
+                router: .init(routing: MockedRouting<SearchRouteDependency>())
             ))
         )
     }
@@ -75,7 +75,7 @@ final class SearchComponentTests: BaseSnapshotTestCase {
                 searchItemById: { _ in item },
                 genreById: { _ in .testItem() },
                 loadMoreAction: {},
-                router: .init(routing: MockedRouting<SearchRoute>())
+                router: .init(routing: MockedRouting<SearchRouteDependency>())
             ))
         )
     }

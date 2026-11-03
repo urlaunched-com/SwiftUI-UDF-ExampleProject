@@ -30,7 +30,7 @@ struct ItemDetailsScreenRouting<AppState: ItemDetailsFeature>: Routing {
             }
         case let .reviews(item):
             if let target = ReviewsTarget(item: item) {
-                AppState.ItemDetailsRouting().view(for: .reviews(target))
+                AppState.ItemDetailsEntryPoints().view(for: .reviews(target))
             }
         case let .recommendations(item):
             if let target = RecomendationTarget(item: item) {
@@ -39,7 +39,7 @@ struct ItemDetailsScreenRouting<AppState: ItemDetailsFeature>: Routing {
         case let .whereToWatch(item):
             WhereToWatchContainer<AppState>(item: item)
         case let .imageContainer(path, size, type):
-            AppState.ItemDetailsRouting().view(for: .imageContainer(path: path, size: size, type: type))
+            AppState.ItemDetailsEntryPoints().view(for: .imageContainer(path: path, size: size, type: type))
         }
     }
 }

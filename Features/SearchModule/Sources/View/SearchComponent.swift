@@ -18,7 +18,7 @@ import RswiftResources
 import SwiftFoundation
 import SwiftUI_Kit
 
-struct SearchComponent<R: Routing>: Component where R.Route == SearchRoute {
+struct SearchComponent<R: Routing>: Component where R.Route == SearchRouteDependency {
     struct Props {
         var searchText: Binding<String>
         var itemIds: [SearchItem.ID]

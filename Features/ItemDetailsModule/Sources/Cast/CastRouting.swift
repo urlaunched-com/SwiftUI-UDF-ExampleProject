@@ -19,7 +19,7 @@ struct CastRouting<AppState: ItemDetailsFeature>: Routing {
     @ViewBuilder func view(for route: CastRoute) -> some View {
         switch route {
         case let .imageContainer(path, size, type):
-            AppState.ItemDetailsRouting().view(for: .imageContainer(path: path, size: size, type: type))
+            AppState.ItemDetailsEntryPoints().view(for: .imageContainer(path: path, size: size, type: type))
         }
     }
 }

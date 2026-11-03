@@ -17,8 +17,8 @@ extension View {
     /// resolves on whichever tab it lands.
     func appRoutes() -> some View {
         self
-            .navigationDestinations(for: HomeFeatureState<AppState, HomeRouting>.self)
-            .navigationDestinations(for: ItemDetailsFeatureState<AppState, ItemDetailsRouting>.self)
-            .navigationDestinations(for: ReviewsFeatureState<AppState, ReviewsRouting>.self)
+            .navigationDestinations(for: HomeFeatureState<AppState>.self)
+            .navigationDestinations(for: ItemDetailsFeatureState<AppState>.self)
+            .navigationDestinations(for: ReviewsFeatureState<AppState>.self)
     }
 }

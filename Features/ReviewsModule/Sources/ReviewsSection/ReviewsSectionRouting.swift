@@ -1,5 +1,5 @@
 //
-//  ReviewsRoute.swift
+//  ReviewsSectionRouting.swift
 //  Flick
 //
 //  Created by Alexander Sharko on 10.02.2023.
@@ -22,7 +22,7 @@ struct ReviewsSectionRouting<AppState: ReviewsFeature>: Routing {
     @ViewBuilder func view(for route: ReviewsSectionRoute) -> some View {
         switch route {
         case let .imageContainer(path, size, type):
-            AppState.ReviewsRouting().view(for: .imageContainer(path: path, size: size, type: type))
+            AppState.ReviewsEntryPoints().view(for: .imageContainer(path: path, size: size, type: type))
         case let .reviewDetails(reviewID):
             ReviewDetailsContainer<AppState>(id: reviewID)
         case let .reviews(target):

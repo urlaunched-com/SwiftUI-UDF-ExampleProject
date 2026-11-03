@@ -26,7 +26,7 @@ struct RecommendationsRouting<AppState: ItemDetailsFeature>: Routing {
                 ItemDetailsContainer<AppState>(id: target)
             }
         case let .imageContainer(path, size):
-            AppState.ItemDetailsRouting().view(for: .imageContainer(path: path, size: size))
+            AppState.ItemDetailsEntryPoints().view(for: .imageContainer(path: path, size: size))
         }
     }
 }

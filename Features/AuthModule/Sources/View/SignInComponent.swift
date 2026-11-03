@@ -14,7 +14,7 @@ import Common
 import RswiftResources
 import SwiftUI_Kit
 
-struct SignInComponent<R: Routing>: Component where R.Route == SignInRoute {
+struct SignInComponent<R: Routing>: Component where R.Route == SignInRouteDependency {
     struct Props {
         var username: Binding<String>
         var password: Binding<String>
@@ -150,7 +150,7 @@ private extension SignInComponent {
             signInAction: {},
             isLoaderPresented: .constant(false),
             dialogStatus: .constant(.dismissed),
-            router: .init(routing: MockedRouting<SignInRoute>())
+            router: .init(routing: MockedRouting<SignInRouteDependency>())
         )
     )
 }

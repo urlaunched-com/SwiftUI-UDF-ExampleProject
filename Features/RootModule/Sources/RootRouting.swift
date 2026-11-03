@@ -9,17 +9,6 @@
 import SwiftUI
 import UDF
 
-/// The flows the app shell shows, resolved by the app.
-public enum RootRoute: Hashable {
-    case onboarding
-    case signIn
-    case home
-    case search
-    case randomizer
-    case favorites
-    case profile
-}
-
 // MARK: - Tab navigation paths
 
 extension TabBarForm {

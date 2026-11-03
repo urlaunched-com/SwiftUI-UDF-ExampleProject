@@ -13,20 +13,21 @@ import Common
 
 public protocol MyFavoritesFeature: AppReducer {
     associatedtype Environments: MyFavoritesEnvironmentProviding
-    associatedtype MyFavoritesRouting: Routing<MyFavoritesRoute>
+    /// The entry views of other flows that My Favorites leads to. The app provides them.
+    associatedtype MyFavoritesEntryPoints: FeatureEntryPointProviding<MyFavoritesRouteDependency>
     associatedtype MyFavoritesNetworkConnectivityForm: MyFavorites.NetworkConnectivityForm
     associatedtype MyFavoritesAllMovies: Storage<Movie>
     associatedtype MyFavoritesAllShows: Storage<Show>
     associatedtype MyFavoritesAllGenres: Storage<Genre>
 
-    var myFavoritesFeatureState: MyFavoritesFeatureState<Self, MyFavoritesRouting> { get }
+    var myFavoritesFeatureState: MyFavoritesFeatureState<Self> { get }
     var networkConnectivityForm: MyFavoritesNetworkConnectivityForm { get }
     var allMovies: MyFavoritesAllMovies { get }
     var allShows: MyFavoritesAllShows { get }
     var allGenres: MyFavoritesAllGenres { get }
 }
 
-public struct MyFavoritesFeatureState<AppState: MyFavoritesFeature, FeatureRouting: Routing<MyFavoritesRoute>>: FeatureState {
+public struct MyFavoritesFeatureState<AppState: MyFavoritesFeature>: FeatureState {
     var myFavoritesForm = MyFavoritesForm()
     var myFavoritesFlow = MyFavoritesFlow()
     

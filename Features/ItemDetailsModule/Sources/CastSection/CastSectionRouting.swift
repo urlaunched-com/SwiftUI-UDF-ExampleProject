@@ -22,7 +22,7 @@ struct CastSectionRouting<AppState: ItemDetailsFeature>: Routing {
         case let .cast(ids):
             CastContainer<AppState>(cast: ids)
         case let .imageContainer(path, size, type):
-            AppState.ItemDetailsRouting().view(for: .imageContainer(path: path, size: size, type: type))
+            AppState.ItemDetailsEntryPoints().view(for: .imageContainer(path: path, size: size, type: type))
         }
     }
 }

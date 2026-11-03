@@ -24,7 +24,7 @@ import SettingsModule
 /// Entry points of every flow module the app composes.
 enum AppRouter {
     static func root() -> some View {
-        RootFeatureState<AppState, RootRouting>.entryPoint()
+        RootFeatureState<AppState>.entryPoint()
     }
 
     static func onboarding() -> some View {
@@ -32,19 +32,19 @@ enum AppRouter {
     }
 
     static func signIn() -> some View {
-        SignInFeatureState<AppState, SignInRouting>.entryPoint()
+        SignInFeatureState<AppState>.entryPoint()
     }
 
     static func home() -> some View {
-        HomeFeatureState<AppState, HomeRouting>.entryPoint()
+        HomeFeatureState<AppState>.entryPoint()
     }
 
     static func search() -> some View {
-        SearchFeatureState<AppState, SearchRouting>.entryPoint()
+        SearchFeatureState<AppState>.entryPoint()
     }
 
     static func myFavorites() -> some View {
-        MyFavoritesFeatureState<AppState, MyFavoritesRouting>.entryPoint(input: ())
+        MyFavoritesFeatureState<AppState>.entryPoint(input: ())
     }
 
     static func settings() -> some View {
@@ -52,11 +52,11 @@ enum AppRouter {
     }
 
     static func itemDetails(id: ItemDetailsTarget) -> some View {
-        ItemDetailsFeatureState<AppState, ItemDetailsRouting>.entryPoint(input: id)
+        ItemDetailsFeatureState<AppState>.entryPoint(input: id)
     }
 
     static func reviews(id: ReviewsTarget) -> some View {
-        ReviewsFeatureState<AppState, ReviewsRouting>.entryPoint(input: id)
+        ReviewsFeatureState<AppState>.entryPoint(input: id)
     }
 
     static func image(

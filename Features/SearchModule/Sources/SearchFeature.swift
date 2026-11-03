@@ -12,17 +12,18 @@ import SwiftUI
 
 public protocol SearchFeature: AppReducer {
     associatedtype Environments: SearchEnvironmentProviding
+    /// The entry views of other flows that Search leads to. The app provides them.
+    associatedtype SearchEntryPoints: FeatureEntryPointProviding<SearchRouteDependency>
     associatedtype SearchNetworkConnectivityForm: Search.NetworkConnectivityForm
     associatedtype SearchAllSearchItems: Storage<SearchItem>
-    associatedtype SearchRouting: Routing<SearchRoute>
     
-    var searchFeatureState: SearchFeatureState<Self, SearchRouting> { get }
+    var searchFeatureState: SearchFeatureState<Self> { get }
     var networkConnectivityForm: SearchNetworkConnectivityForm { get }
     
     var allSearchItems: SearchAllSearchItems { get }
 }
 
-public struct SearchFeatureState<AppState: SearchFeature, FeatureRouting: Routing<SearchRoute>>: FeatureState {
+public struct SearchFeatureState<AppState: SearchFeature>: FeatureState {
     var searchForm = SearchForm()
     var searchFlow = SearchFlow()
     

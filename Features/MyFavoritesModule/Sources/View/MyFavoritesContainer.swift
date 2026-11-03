@@ -13,7 +13,7 @@ import Common
 import SwiftFoundation
 
 struct MyFavoritesContainer<F: MyFavoritesFeature>: Container {
-    typealias ContainerComponent = MyFavoritesComponent<F.MyFavoritesRouting>
+    typealias ContainerComponent = MyFavoritesComponent<MyFavoritesEntryPointsRouting<F>>
 
     init() {}
 

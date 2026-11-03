@@ -18,7 +18,6 @@ public protocol OnboardingFeature: AppReducer {
 }
 
 public struct OnboardingFeatureState<AppState: OnboardingFeature>: FeatureState {
-    public typealias FeatureRouting = EmptyRouting
     public init() {}
     
     public static func entryPoint(input: Void = ()) -> some View {

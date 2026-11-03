@@ -83,7 +83,7 @@ Framework module follow a consistent structure:
 ├── 📁 Sources
 │   ├── ModuleNameComponent.swift (e.g. SearchComponent.swift)
 │   ├── ModuleNameContent.swift (e.g. SearchContent.swift)
-│   ├── ModuleNameRoute.swift (e.g. SearchRoute.swift)
+│   ├── ModuleNameRouteDependency.swift (e.g. SearchRouteDependency.swift)
 ├── 📁 Snapshots
 │   ├── 📁 __Snapshots__
 │   ├── ModuleComponentTests.swift (e.g. SearchComponentTests.swift)

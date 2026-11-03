@@ -30,7 +30,7 @@ struct FlickApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootFeatureState<AppState, RootRouting>.entryPoint()
+            RootFeatureState<AppState>.entryPoint()
                 .onDeepLink { url in
                     guard let link = FlickDeepLink(url: url) else {
                         return

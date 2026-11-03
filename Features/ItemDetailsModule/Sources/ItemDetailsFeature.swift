@@ -14,12 +14,13 @@ import SwiftUI
 /// What the Item Details flow needs from the app that hosts it.
 public protocol ItemDetailsFeature: AppReducer {
     associatedtype Environments: ItemDetailsEnvironmentProviding
+    /// The entry views of other flows that Item Details leads to. The app provides them.
+    associatedtype ItemDetailsEntryPoints: FeatureEntryPointProviding<ItemDetailsRouteDependency>
     associatedtype NetworkConnectivityForm: ItemDetails.NetworkConnectivityForm
     associatedtype AllMovies: ItemDetails.AllMovies
     associatedtype AllShows: ItemDetails.AllShows
     associatedtype AllGenres: Storage<Genre>
     associatedtype AllCast: ItemDetails.AllCast
-    associatedtype ItemDetailsRouting: Routing<ItemDetailsRoute>
 
     var networkConnectivityForm: NetworkConnectivityForm { get }
     var allMovies: AllMovies { get }
@@ -27,7 +28,7 @@ public protocol ItemDetailsFeature: AppReducer {
     var allGenres: AllGenres { get }
     var allCast: AllCast { get }
 
-    var itemDetailsFeatureState: ItemDetailsFeatureState<Self, ItemDetailsRouting> { get }
+    var itemDetailsFeatureState: ItemDetailsFeatureState<Self> { get }
 }
 
 /// The state of the whole Item Details flow: the details page with its cast and recommendations
@@ -35,7 +36,7 @@ public protocol ItemDetailsFeature: AppReducer {
 ///
 /// The flow is entered through the details page. Everything beyond it is reached through the flow's
 /// internal routes, which the app registers with ``destinations`` without knowing what they are.
-public struct ItemDetailsFeatureState<AppState: ItemDetailsFeature, FeatureRouting: Routing<ItemDetailsRoute>>: FeatureState, DeepLinkableFeatureState {
+public struct ItemDetailsFeatureState<AppState: ItemDetailsFeature>: FeatureState {
     @BindableReducer(ItemDetailsForm.self, bindedTo: ItemDetailsContainer<AppState>.self)
     var itemDetailsForm
     @BindableReducer(ItemDetailsFlow.self, bindedTo: ItemDetailsContainer<AppState>.self)
@@ -61,16 +62,15 @@ public struct ItemDetailsFeatureState<AppState: ItemDetailsFeature, FeatureRouti
         ItemDetailsContainer<AppState>(id: input)
     }
 
-    /// Registers the flow's internal destinations on the navigation stack that hosts it.
+    /// Registers the flow's internal destinations on the navigation stack that hosts it, including the details
+    /// page an ``ItemDetailsTarget`` link opens.
     public static var destinations: some ViewModifier {
         ItemDetailsScreenRouting<AppState>.self
         CastSectionRouting<AppState>.self
         RecommendationsSectionRouting<AppState>.self
         RecommendationsRouting<AppState>.self
+        ItemDetailsTargetRouting<AppState>.self
     }
-
-    /// The routing of the details page an ``ItemDetailsTarget`` link opens.
-    public typealias LinkRouting = ItemDetailsLinkRouting<AppState>
 
     public static func registerMiddlewares(in store: any Store<AppState>) -> [MiddlewareWrapper<AppState>] {
         ItemDetailsMiddleware<AppState>.self

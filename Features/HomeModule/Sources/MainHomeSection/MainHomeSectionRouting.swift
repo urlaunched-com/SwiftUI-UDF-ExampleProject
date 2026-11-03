@@ -22,11 +22,9 @@ struct MainHomeSectionRouting<AppState: HomeFeature>: Routing {
     @ViewBuilder func view(for route: MainHomeSectionRoute) -> some View {
         switch route {
         case let .itemDetails(item):
-            AppState.HomeRouting().view(for: .itemDetails(item))
+            AppState.HomeEntryPoints().view(for: .itemDetails(item))
         case let .imageContainer(path, size, type, isLoaderPresented):
-            AppState.HomeRouting().view(
-                for: .imageContainer(path: path, size: size, type: type, isLoaderPresented: isLoaderPresented)
-            )
+            AppState.HomeEntryPoints().view(for: .imageContainer(path: path, size: size, type: type, isLoaderPresented: isLoaderPresented))
         }
     }
 }

@@ -16,7 +16,7 @@ import CustomViews
 import RswiftResources
 import SwiftUI_Kit
 
-struct MyFavoritesComponent<R: Routing>: Component where R.Route == MyFavoritesRoute {
+struct MyFavoritesComponent<R: Routing>: Component where R.Route == MyFavoritesRouteDependency {
     struct Props {
         var contentType: Binding<ContentType>
         var items: [any Item]
@@ -94,7 +94,7 @@ struct MyFavoritesComponent<R: Routing>: Component where R.Route == MyFavoritesR
             loadMoreAction: {},
             isRedacted: true,
             dialog: .constant(.dismissed),
-            router: .init(routing: MockedRouting<MyFavoritesRoute>())
+            router: .init(routing: MockedRouting<MyFavoritesRouteDependency>())
         )
     )
 }

@@ -29,10 +29,8 @@ extension HomeLink {
 }
 
 /// Builds the screen a ``HomeLink`` opens.
-public struct HomeLinkRouting<AppState: HomeFeature>: Routing {
-    public init() {}
-
-    public func view(for link: HomeLink) -> some View {
+struct HomeLinkRouting<AppState: HomeFeature>: Routing {
+    func view(for link: HomeLink) -> some View {
         Group {
             switch link {
             case let .movieSection(section):

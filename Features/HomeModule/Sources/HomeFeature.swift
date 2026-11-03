@@ -14,18 +14,19 @@ import SwiftUI
 /// What the Home flow needs from the app that hosts it.
 public protocol HomeFeature: AppReducer {
     associatedtype Environments: HomeEnvironmentProviding
+    /// The entry views of other flows that Home leads to. The app provides them.
+    associatedtype HomeEntryPoints: FeatureEntryPointProviding<HomeRouteDependency>
     associatedtype NetworkConnectivityForm: HomeFeatureTypes.NetworkConnectivityForm
     associatedtype AllMovies: HomeFeatureTypes.AllMovies
     associatedtype AllShows: HomeFeatureTypes.AllShows
     associatedtype AllGenres: Storage<Genre>
-    associatedtype HomeRouting: Routing<HomeRoute>
 
     var networkConnectivityForm: NetworkConnectivityForm { get }
     var allMovies: AllMovies { get }
     var allShows: AllShows { get }
     var allGenres: AllGenres { get }
 
-    var homeFeatureState: HomeFeatureState<Self, HomeRouting> { get }
+    var homeFeatureState: HomeFeatureState<Self> { get }
 }
 
 /// The state of the whole Home flow: the home page with its sections and the full list of a section.
@@ -33,7 +34,7 @@ public protocol HomeFeature: AppReducer {
 /// The flow is entered through the home page. Everything beyond it is reached through the flow's
 /// internal routes, which the app registers with ``destinations`` without knowing what they are.
 /// The full list of a section is also reachable from outside the flow through ``HomeLink``.
-public struct HomeFeatureState<AppState: HomeFeature, FeatureRouting: Routing<HomeRoute>>: FeatureState, DeepLinkableFeatureState {
+public struct HomeFeatureState<AppState: HomeFeature>: FeatureState {
     public var homeForm = HomeForm()
     public var homeFlow = HomeFlow()
     public var movieGenresFlow = MovieGenresFlow()
@@ -48,15 +49,14 @@ public struct HomeFeatureState<AppState: HomeFeature, FeatureRouting: Routing<Ho
         HomeContainer<AppState>()
     }
 
-    /// Registers the flow's internal destinations on the navigation stack that hosts it.
+    /// Registers the flow's internal destinations on the navigation stack that hosts it, including the screens
+    /// a ``HomeLink`` opens.
     public static var destinations: some ViewModifier {
         MainHomeSectionRouting<AppState>.self
         HomeSectionRouting<AppState>.self
         SectionDetailsRouting<AppState>.self
+        HomeLinkRouting<AppState>.self
     }
-
-    /// The routing of the screens a ``HomeLink`` opens.
-    public typealias LinkRouting = HomeLinkRouting<AppState>
 
     public static func registerMiddlewares(in store: any Store<AppState>) -> [MiddlewareWrapper<AppState>] {
         HomeMiddleware<AppState>.self

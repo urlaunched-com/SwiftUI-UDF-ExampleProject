@@ -1,5 +1,5 @@
 //
-//  SearchContent.swift
+//  SearchRouteDependency.swift
 //  Flick
 //
 //  Created by Bogdan Petkanych on 15.05.2026.
@@ -8,6 +8,7 @@
 import Foundation
 import Common
 
-public enum SearchRoute: Hashable {
+/// The screens of other flows that Search leads to. The app builds them through ``SearchFeature/SearchEntryPoints``.
+public enum SearchRouteDependency: Hashable {
     case imageContainer(path: String?, size: CGSize)
 }

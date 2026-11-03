@@ -29,7 +29,7 @@ final class MyFavoritesComponentTests: BaseSnapshotTestCase {
                 loadMoreAction: {},
                 isRedacted: true,
                 dialog: .constant(.dismissed),
-                router: .init(routing: MockedRouting<MyFavoritesRoute>())
+                router: .init(routing: MockedRouting<MyFavoritesRouteDependency>())
             ))
         )
     }
@@ -43,7 +43,7 @@ final class MyFavoritesComponentTests: BaseSnapshotTestCase {
                 loadMoreAction: {},
                 isRedacted: false,
                 dialog: .constant(.dismissed),
-                router: .init(routing: MockedRouting<MyFavoritesRoute>())
+                router: .init(routing: MockedRouting<MyFavoritesRouteDependency>())
             ))
         )
     }
@@ -57,7 +57,7 @@ final class MyFavoritesComponentTests: BaseSnapshotTestCase {
                 loadMoreAction: {},
                 isRedacted: false,
                 dialog: .constant(.dismissed),
-                router: .init(routing: MockedRouting<MyFavoritesRoute>())
+                router: .init(routing: MockedRouting<MyFavoritesRouteDependency>())
             ))
         )
     }

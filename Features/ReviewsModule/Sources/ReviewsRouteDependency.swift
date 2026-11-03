@@ -1,5 +1,5 @@
 //
-//  ReviewsRouting.swift
+//  ReviewsRouteDependency.swift
 //  Flick
 //
 //  Created by Maksym Horobets on 15.10.2026.
@@ -11,7 +11,7 @@ import UDF
 import Models
 import Common
 
-/// Routes the Reviews flow asks its host to resolve. Everything else is resolved inside the flow.
-public enum ReviewsRoute: Hashable {
+/// The screens of other flows that Reviews leads to. The app builds them through ``ReviewsFeature/ReviewsEntryPoints``.
+public enum ReviewsRouteDependency: Hashable {
     case imageContainer(path: String?, size: CGSize, type: ImageType = .poster)
 }

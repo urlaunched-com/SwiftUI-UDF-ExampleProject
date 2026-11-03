@@ -26,19 +26,19 @@ struct RootScreenRouting<AppState: RootFeature>: Routing {
         case .tabBar:
             TabBarContainer<AppState>()
         case .onboarding:
-            AppState.RootRouting().view(for: .onboarding)
+            AppState.RootEntryPoints().view(for: .onboarding)
         case .signIn:
-            AppState.RootRouting().view(for: .signIn)
+            AppState.RootEntryPoints().view(for: .signIn)
         case .home:
-            AppState.RootRouting().view(for: .home)
+            AppState.RootEntryPoints().view(for: .home)
         case .search:
-            AppState.RootRouting().view(for: .search)
+            AppState.RootEntryPoints().view(for: .search)
         case .randomizer:
-            AppState.RootRouting().view(for: .randomizer)
+            AppState.RootEntryPoints().view(for: .randomizer)
         case .favorites:
-            AppState.RootRouting().view(for: .favorites)
+            AppState.RootEntryPoints().view(for: .favorites)
         case .profile:
-            AppState.RootRouting().view(for: .profile)
+            AppState.RootEntryPoints().view(for: .profile)
         }
     }
 }

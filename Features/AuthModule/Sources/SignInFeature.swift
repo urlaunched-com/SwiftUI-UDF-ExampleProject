@@ -11,12 +11,13 @@ import Common
 import SwiftUI
 
 public protocol SignInFeature: AppReducer {
-    associatedtype SignInRouting: Routing<SignInRoute>
+    /// The entry views of other flows that Sign In leads to. The app provides them.
+    associatedtype SignInEntryPoints: FeatureEntryPointProviding<SignInRouteDependency>
 
-    var signInFeatureState: SignInFeatureState<Self, SignInRouting> { get }
+    var signInFeatureState: SignInFeatureState<Self> { get }
 }
 
-public struct SignInFeatureState<AppState: SignInFeature, FeatureRouting: Routing<SignInRoute>>: FeatureState {
+public struct SignInFeatureState<AppState: SignInFeature>: FeatureState {
     var signInForm = SignInForm()
     var signInFlow = SignInFlow()
     

@@ -12,7 +12,7 @@ import Common
 import SwiftUI_Kit
 
 struct SignInContainer<F: SignInFeature>: Container {
-    typealias ContainerComponent = SignInComponent<F.SignInRouting>
+    typealias ContainerComponent = SignInComponent<SignInEntryPointsRouting<F>>
     @Environment(\.dismiss) var dismiss
 
     func scope(for state: F) -> Scope {
@@ -29,7 +29,7 @@ struct SignInContainer<F: SignInFeature>: Container {
             signInAction: { dismiss() },
             isLoaderPresented: .init { store.state.signInFeatureState.signInFlow != .none },
             dialogStatus: store.$state.signInFeatureState.signInForm.dialog,
-            router: .init(routing: F.SignInRouting())
+            router: .init(routing: SignInEntryPointsRouting<F>())
         )
     }
 }

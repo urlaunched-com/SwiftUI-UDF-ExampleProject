@@ -16,7 +16,7 @@ import XCTest
 
 @MainActor
 final class SignInComponentTests: BaseSnapshotTestCase {
-    private var initialComponent: SignInComponent<MockedRouting<SignInRoute>>!
+    private var initialComponent: SignInComponent<MockedRouting<SignInRouteDependency>>!
     
     override func setUp() {
         super.setUp()

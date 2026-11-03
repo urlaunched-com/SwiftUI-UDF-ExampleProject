@@ -11,13 +11,6 @@ import UDF
 import Models
 import Common
 
-/// Routes the Item Details flow asks its host to resolve. Everything else is resolved inside the flow.
-public enum ItemDetailsRoute: Hashable {
-    /// The reviews section embedded in the details page, owned by another flow.
-    case reviews(ReviewsTarget)
-    case imageContainer(path: String?, size: CGSize, type: ImageType = .poster)
-}
-
 // MARK: - Targets
 
 public extension ItemDetailsTarget {

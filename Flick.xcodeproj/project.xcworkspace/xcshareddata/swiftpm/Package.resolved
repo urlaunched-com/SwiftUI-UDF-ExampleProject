@@ -60,8 +60,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apple/swift-collections",
       "state" : {
-        "revision" : "35a1edcb8ebd2bfe251d587f0b69e62af28f508c",
-        "version" : "1.7.3"
+        "revision" : "f96b909e1a9e469620bc5037c1e24e00153f376f",
+        "version" : "1.7.5"
       }
     },
     {
@@ -124,7 +124,7 @@
       "location" : "https://github.com/Maks-Jago/SwiftUI-UDF",
       "state" : {
         "branch" : "feature/research-and-implement-navigablefeaturestate-guid_869fkx6bg",
-        "revision" : "dc9eb2c79e9d33069e5c308cb4cbff8bdf1f1340"
+        "revision" : "d8943c1dd468d95f78d2621cfd1024a92cde119a"
       }
     },
     {
