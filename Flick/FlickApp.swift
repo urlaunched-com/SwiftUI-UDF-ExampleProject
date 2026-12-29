@@ -9,7 +9,6 @@ import API
 import SwiftUI
 import UDF
 
-private let token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJidW5kbGVfaWRzIjpbImNvbS51cmxhdW5jaGVkLmZsaWNrIl19.HjROptJlsO915Ju0fw7VtO-FhHZlZSdDRALOrFQOvPU"
 private var store: EnvironmentStore<AppState>!
 
 @main
